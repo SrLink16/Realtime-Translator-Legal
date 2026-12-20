@@ -405,13 +405,10 @@ td {
   color: var(--ink-3);
 }
 
-[data-lang] { display: none; }
-html[data-active-lang="es"] [data-lang="es"] { display: block; }
-html[data-active-lang="en"] [data-lang="en"] { display: block; }
-html[data-active-lang="es"] span[data-lang="es"],
-html[data-active-lang="es"] a[data-lang="es"] { display: inline; }
-html[data-active-lang="en"] span[data-lang="en"],
-html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
+html[data-active-lang="es"] [data-lang="en"],
+html[data-active-lang="en"] [data-lang="es"] {
+  display: none !important;
+}
 
 @media print {
   .topbar, .toc { display: none !important; }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="title-es" content="Política de Privacidad — Realtime Translator" />
-  <meta name="title-en" content="Privacy Policy — Realtime Translator" />
+  <meta name="title-es" content="Política de Privacidad — RealTime Translator" />
+  <meta name="title-en" content="Privacy Policy — RealTime Translator" />
   <title>Política de Privacidad — RealTime Translator</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <script src="lang.js"></script>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script src="lang.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -64,20 +64,22 @@
       </aside>
 
       <article class="doc">
-        <span class="doc-badge">Aviso y Política de Privacidad</span>
-        <h1>Política de Privacidad de Realtime Translator</h1>
-        <p class="meta">Fecha de entrada en vigor: 20 de diciembre de 2026 · Última actualización: 20 de diciembre de 2026 · Contacto: <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a></p>
+        <header class="doc-head">
+          <h1>Política de Privacidad de RealTime Translator</h1>
+          <p class="meta">Fecha de entrada en vigor: 20 de diciembre de 2026 · Última actualización: 28 de diciembre de 2026 · Contacto: <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a></p>
+        </header>
+        <div class="doc-body">
 
         <div class="callout callout-info">
-          <p><strong>Resumen ejecutivo:</strong> Realtime Translator <strong>no almacena grabaciones de audio en disco</strong>. El audio capturado se procesa únicamente en memoria temporal (RAM) y se reenvía cifrado al proveedor de inteligencia artificial activo para devolver texto en pantalla. Nunca vendemos tus datos ni los utilizamos para publicidad o entrenamiento de modelos propios.</p>
+          <p><strong>Resumen ejecutivo:</strong> RealTime Translator <strong>no almacena grabaciones de audio en disco</strong>. El audio capturado se procesa únicamente en memoria temporal (RAM) y se reenvía cifrado al proveedor de inteligencia artificial activo para devolver texto en pantalla. Nunca vendemos tus datos ni los utilizamos para publicidad o entrenamiento de modelos propios.</p>
         </div>
 
         <h2 id="es-1">1. Responsable del tratamiento y alcance</h2>
         <p>
-          La presente Política de Privacidad describe cómo <strong>Realtime Translator</strong>, operado de manera independiente como persona física con jurisdicción en los Estados Unidos Mexicanos ("<strong>Realtime Translator</strong>", "<strong>nosotros</strong>" o el "<strong>Servicio</strong>"), recopila, utiliza, protege y elimina la información personal cuando instalás o utilizás nuestra extensión de navegador para Google Chrome / Chromium, nuestra API en la nube y nuestros sitios web relacionados.
+          La presente Política de Privacidad describe cómo <strong>RealTime Translator</strong>, operado de manera independiente como persona física con jurisdicción en los Estados Unidos Mexicanos ("<strong>RealTime Translator</strong>", "<strong>nosotros</strong>" o el "<strong>Servicio</strong>"), recopila, utiliza, protege y elimina la información personal cuando utilizas nuestra aplicación web SaaS, nuestra extensión de navegador para Google Chrome / Chromium, nuestra API en la nube y nuestros sitios web o lista de espera.
         </p>
         <p>
-          Para cualquier consulta, solicitud de privacidad o ejercicio de derechos, podés escribirnos a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a>.
+          Para cualquier consulta, solicitud de privacidad o ejercicio de derechos, puedes escribirnos a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a>.
         </p>
 
         <h2 id="es-2">2. Información que recopilamos</h2>
@@ -104,13 +106,18 @@
               </tr>
               <tr>
                 <td><strong>Contenido de texto opcional (Historial y Notas)</strong></td>
-                <td>Transcripciones, traducciones y notas asociadas únicamente cuando utilizás el <strong>Historial de conversaciones</strong> (planes Pro y Premium) o las guardás localmente en tu navegador.</td>
+                <td>Transcripciones, traducciones y notas asociadas únicamente cuando utilizas el <strong>Historial de conversaciones</strong> (planes Pro y Premium) o las guardas localmente en tu navegador.</td>
                 <td>Permitir retomar conversaciones archivadas y navegar desde tus notas al bloque original.</td>
               </tr>
               <tr>
                 <td><strong>Claves API del usuario (solo BYOK / Free opcional)</strong></td>
                 <td>Proveedor seleccionado (Gemini, Groq, OpenAI, Fireworks AI o Mistral AI) y tu API Key personal.</td>
-                <td>Se guarda únicamente en almacenamiento de sesión efímero del navegador (<code>chrome.storage.session</code>) y se envía cifrada en tránsito solo para autenticar tus solicitudes ante tu proveedor. <strong>No la almacenamos en nuestra base de datos.</strong></td>
+                <td>Se guarda únicamente en almacenamiento efímero de sesión (<code>chrome.storage.session</code> en la extensión o memoria volátil de la pestaña en la aplicación web) y se envía cifrada en tránsito solo para autenticar tus solicitudes ante tu proveedor. <strong>No la almacenamos en nuestra base de datos.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Lista de espera (Waitlist)</strong></td>
+                <td>Correo electrónico, nombre, plan de interés e idioma preferido enviados voluntariamente en el formulario de acceso anticipado.</td>
+                <td>Notificarte la disponibilidad del Servicio e invitaciones de acceso. Puedes solicitar tu baja en cualquier momento.</td>
               </tr>
               <tr>
                 <td><strong>Facturación y pagos (Stripe)</strong></td>
@@ -128,10 +135,10 @@
 
         <h2 id="es-3">3. Tratamiento de audio: Política de Cero Almacenamiento en Disco</h2>
         <p>
-          Cuando iniciás una sesión de traducción en la extensión, el audio de la pestaña seleccionada (o del micrófono, si corresponde) se captura localmente como flujo PCM y se transmite mediante conexión cifrada (TLS/WSS) hacia nuestro servidor únicamente para:
+          Cuando inicias una sesión de traducción en la aplicación web o en la extensión, el audio de la pestaña, sistema o micrófono que seleccionas explícitamente se captura localmente como flujo PCM y se transmite mediante conexión cifrada (TLS/WSS) hacia nuestro servidor únicamente para:
         </p>
         <ul>
-          <li>Aplicar filtrado de silencio (VAD) y normalización temporal en memoria volátil (RAM) en planes con API incluida; en planes con API Propia (BYOK) dichos procesos se desactivan.</li>
+          <li>Aplicar filtrado de silencio (VAD) y normalización temporal en memoria volátil (RAM) en los planes con API incluida y en los planes <strong>Pro · API Propia</strong> y <strong>Premium · API Propia</strong>; en <strong>Free con API opcional</strong> y <strong>Básico · API Propia</strong> dichos procesos permanecen desactivados.</li>
           <li>Reenviar el fragmento de audio en tiempo real al proveedor de IA correspondiente para obtener la transcripción y traducción en texto.</li>
         </ul>
         <p>
@@ -142,7 +149,7 @@
         <p>Tratamos tus datos bajo las siguientes bases legales (LFPDPPP de México y Art. 6 del RGPD/GDPR):</p>
         <ul>
           <li><strong>Ejecución del contrato:</strong> autenticar tu cuenta, entregar transcripción, traducción, glosario, notas, resúmenes e historial según tu plan contratado y gestionar pagos.</li>
-          <li><strong>Consentimiento expreso:</strong> cuando iniciás sesión con Google OAuth, capturás audio de una pestaña activa o introducís tu propia API Key.</li>
+          <li><strong>Consentimiento expreso:</strong> cuando inicias sesión con Google OAuth, capturas audio de una pestaña activa o introduces tu propia API Key.</li>
           <li><strong>Interés legítimo:</strong> mantener la seguridad de la plataforma, prevenir fraudes, uso automatizado o evasión de cuotas y corregir fallos técnicos.</li>
           <li><strong>Cumplimiento de obligaciones legales:</strong> responder a requerimientos fiscales, contables o de autoridad competente cuando la ley lo exija.</li>
         </ul>
@@ -160,7 +167,7 @@
         <h2 id="es-6">6. Transparencia de permisos de la extensión de Chrome</h2>
         <p>La extensión solicita únicamente los permisos mínimos requeridos por Manifest V3 para funcionar:</p>
         <ul>
-          <li><code>tabCapture</code>: capturar el flujo de audio de la pestaña que elegís explícitamente para transcribir y traducir.</li>
+          <li><code>tabCapture</code>: capturar el flujo de audio de la pestaña que eliges explícitamente para transcribir y traducir.</li>
           <li><code>offscreen</code>: mantener la captura y reproducción de audio en segundo plano dentro de Chrome mientras la ventana del panel está abierta.</li>
           <li><code>activeTab</code> y <code>tabs</code>: listar las pestañas abiertas con audio capturable para que puedas seleccionar cuál traducir.</li>
           <li><code>storage</code>: guardar tus preferencias locales (idiomas, colores, recuperación anti-cierre de la transcripción en curso, notas locales y token de sesión).</li>
@@ -170,12 +177,12 @@
 
         <h2 id="es-7">7. Modo "API Propia" (BYOK — Bring Your Own Key)</h2>
         <p>
-          Si utilizás un plan <strong>API Propia</strong> (<code>Básico · API Propia</code>, <code>Pro · API Propia</code>, <code>Premium · API Propia</code>) o ingresás opcionalmente una API Key en el plan <strong>Free</strong>:
+          Si utilizas un plan <strong>API Propia</strong> (<code>Básico · API Propia</code>, <code>Pro · API Propia</code>, <code>Premium · API Propia</code>) o ingresas opcionalmente una API Key en el plan <strong>Free</strong>:
         </p>
         <ul>
-          <li>Tu API Key se almacena exclusivamente en <code>chrome.storage.session</code> (se borra al cerrar el navegador) y viaja cifrada por TLS/WSS únicamente para ejecutar tus solicitudes ante el proveedor que elegiste.</li>
+          <li>Tu API Key se almacena exclusivamente en memoria efímera de sesión (<code>chrome.storage.session</code> en la extensión o estado volátil de la pestaña en la aplicación web; se borra al cerrar el navegador o pestaña) y viaja cifrada por TLS/WSS únicamente para ejecutar tus solicitudes ante el proveedor que elegiste.</li>
           <li>No persistimos tu API Key en nuestra base de datos ni la registramos en archivos de log.</li>
-          <li>Sos responsable de la custodia de tu clave, de los costos facturados por tu proveedor externo y de revisar las políticas de privacidad y retención de datos de dicho proveedor.</li>
+          <li>Eres responsable de la custodia de tu clave, de los costos facturados por tu proveedor externo y de revisar las políticas de privacidad y retención de datos de dicho proveedor.</li>
         </ul>
 
         <h2 id="es-8">8. Subprocesadores terceros y transferencias internacionales</h2>
@@ -187,7 +194,7 @@
           <li><strong>Groq, OpenAI, Fireworks AI y Mistral AI:</strong> utilizados <em>únicamente</em> cuando el usuario selecciona expresamente alguno de estos proveedores en el modo API Propia (BYOK).</li>
           <li><strong>Stripe, Inc.:</strong> procesamiento seguro de pagos con tarjeta, facturación recurrente y gestión de suscripciones.</li>
         </ul>
-        <p>Al utilizar el Servicio, aceptás estas transferencias internacionales necesarias para la ejecución técnica de la transcripción y traducción.</p>
+        <p>Al utilizar el Servicio, aceptas estas transferencias internacionales necesarias para la ejecución técnica de la transcripción y traducción.</p>
 
         <h2 id="es-9">9. No vendemos datos ni entrenamos modelos de IA</h2>
         <ul>
@@ -200,8 +207,8 @@
           <li><strong>Audio:</strong> 0 segundos en disco (descartado de RAM inmediatamente tras procesar cada bloque).</li>
           <li><strong>Datos de cuenta y uso:</strong> mientras tu cuenta permanezca activa y por el plazo mínimo requerido por obligaciones fiscales o prevención de fraude (hasta 12 meses tras cancelación para registros administrativos/facturación).</li>
           <li><strong>Historial archivado (Pro/Premium):</strong> conservado hasta que borres cada conversación desde la extensión o solicites la eliminación de tu cuenta.</li>
-          <li><strong>Datos locales del navegador:</strong> la recuperación automática de la sesión en curso y las notas locales viven en tu propio navegador; podés eliminarlas en cualquier momento limpiando la sesión o desinstalando la extensión.</li>
-          <li><strong>Eliminación total de cuenta:</strong> podés solicitar el borrado completo de tu cuenta y datos asociados escribiendo a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> desde el correo vinculado. Procesaremos tu solicitud en un plazo máximo de <strong>30 días naturales</strong>.</li>
+          <li><strong>Datos locales del navegador:</strong> la recuperación automática de la sesión en curso y las notas locales viven en tu propio navegador; puedes eliminarlas en cualquier momento limpiando la sesión o desinstalando la extensión.</li>
+          <li><strong>Eliminación total de cuenta:</strong> puedes solicitar el borrado completo de tu cuenta y datos asociados escribiendo a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> desde el correo vinculado. Procesaremos tu solicitud en un plazo máximo de <strong>30 días naturales</strong>.</li>
         </ul>
 
         <h2 id="es-11">11. Medidas de seguridad y notificación de brechas</h2>
@@ -212,18 +219,18 @@
         <h2 id="es-12">12. Datos sensibles, salud y aviso de No Cumplimiento HIPAA</h2>
         <div class="callout callout-warn">
           <p>
-            <strong>Aviso importante para intérpretes médicos y legales:</strong> Realtime Translator <strong>no está certificado bajo HIPAA, HITECH ni normativas equivalentes de datos clínicos</strong>, y <strong>no celebra Acuerdos de Asociado Comercial (BAA)</strong>. No debés transmitir Información de Salud Protegida (PHI), expedientes judiciales bajo reserva ni datos biométricos o financieros altamente regulados salvo que cuentes con autorización expresa y cumplas de forma independiente con tus obligaciones legales y contractuales de confidencialidad.
+            <strong>Aviso importante para intérpretes médicos y legales:</strong> Realtime Translator <strong>no está certificado bajo HIPAA, HITECH ni normativas equivalentes de datos clínicos</strong>, y <strong>no celebra Acuerdos de Asociado Comercial (BAA)</strong>. No debes transmitir Información de Salud Protegida (PHI), expedientes judiciales bajo reserva ni datos biométricos o financieros altamente regulados salvo que cuentes con autorización expresa y cumplas de forma independiente con tus obligaciones legales y contractuales de confidencialidad.
           </p>
         </div>
 
         <h2 id="es-13">13. Tus derechos de privacidad (ARCO — México, GDPR y CCPA/CPRA)</h2>
-        <p>Dependiendo de tu jurisdicción, tenés derecho a:</p>
+        <p>Dependiendo de tu jurisdicción, tienes derecho a:</p>
         <ul>
           <li><strong>México (LFPDPPP — Derechos ARCO):</strong> Acceder a tus datos personales, Rectificarlos si son inexactos, Cancelarlos cuando consideres que no son necesarios y Oponerte a su tratamiento, así como revocar tu consentimiento.</li>
           <li><strong>Unión Europea / EEE / Reino Unido (GDPR):</strong> Acceso, rectificación, supresión ("derecho al olvido"), limitación del tratamiento, portabilidad de datos y oposición, además de presentar una reclamación ante tu autoridad local de protección de datos.</li>
           <li><strong>California (CCPA/CPRA):</strong> Conocer qué información recopilamos, solicitar su eliminación, corregir datos inexactos y no sufrir discriminación por ejercer tus derechos.</li>
         </ul>
-        <p>Para ejercer cualquiera de estos derechos, enviá un correo a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> indicando el correo de tu cuenta y el derecho que deseás ejercer. Responderemos en un máximo de 20 días hábiles (conforme a la LFPDPPP) o 30 días naturales (GDPR/CCPA).</p>
+        <p>Para ejercer cualquiera de estos derechos, envía un correo a <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> indicando el correo de tu cuenta y el derecho que deseas ejercer. Responderemos en un máximo de 20 días hábiles (conforme a la LFPDPPP) o 30 días naturales (GDPR/CCPA).</p>
 
         <h2 id="es-14">14. Menores de edad</h2>
         <p>
@@ -242,6 +249,7 @@
         <p>
           <strong>Contacto de Privacidad:</strong> <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> · Ver también nuestros <a href="terms.html">Términos y Condiciones de Servicio</a>.
         </p>
+        </div>
       </article>
     </div>
 
@@ -270,17 +278,19 @@
       </aside>
 
       <article class="doc">
-        <span class="doc-badge">Privacy Policy</span>
-        <h1>Realtime Translator Privacy Policy</h1>
-        <p class="meta">Effective Date: December 20, 2026 · Last Updated: December 20, 2026 · Contact: <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a></p>
+        <header class="doc-head">
+          <h1>RealTime Translator Privacy Policy</h1>
+          <p class="meta">Effective Date: December 20, 2026 · Last Updated: December 28, 2026 · Contact: <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a></p>
+        </header>
+        <div class="doc-body">
 
         <div class="callout callout-info">
-          <p><strong>Executive Summary:</strong> Realtime Translator <strong>never stores audio recordings on disk</strong>. Captured audio is processed strictly in volatile memory (RAM) and forwarded over encrypted connections to the active AI API provider to return text on screen. We never sell your personal data and never use it for advertising or to train proprietary AI models.</p>
+          <p><strong>Executive Summary:</strong> RealTime Translator <strong>never stores audio recordings on disk</strong>. Captured audio is processed strictly in volatile memory (RAM) and forwarded over encrypted connections to the active AI API provider to return text on screen. We never sell your personal data and never use it for advertising or to train proprietary AI models.</p>
         </div>
 
         <h2 id="en-1">1. Data Controller and Scope</h2>
         <p>
-          This Privacy Policy explains how <strong>Realtime Translator</strong>, independently operated as an individual proprietor under the jurisdiction of Mexico ("<strong>Realtime Translator</strong>", "<strong>we</strong>", "<strong>us</strong>", or the "<strong>Service</strong>"), collects, uses, protects, and deletes personal information when you install or use our Chrome / Chromium browser extension, cloud API backend, and related websites.
+          This Privacy Policy explains how <strong>RealTime Translator</strong>, independently operated as an individual proprietor under the jurisdiction of Mexico ("<strong>RealTime Translator</strong>", "<strong>we</strong>", "<strong>us</strong>", or the "<strong>Service</strong>"), collects, uses, protects, and deletes personal information when you use our SaaS web application, Chrome / Chromium browser extension, cloud API backend, and related websites or waitlist.
         </p>
         <p>
           For any privacy inquiry, support request, or data rights request, contact us at <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a>.
@@ -316,7 +326,12 @@
               <tr>
                 <td><strong>User API Keys (BYOK / Optional Free Only)</strong></td>
                 <td>Selected AI provider (Gemini, Groq, OpenAI, Fireworks AI, or Mistral AI) and your personal API Key.</td>
-                <td>Stored strictly in ephemeral browser session storage (<code>chrome.storage.session</code>) and sent over encrypted TLS solely to authenticate requests with your chosen provider. <strong>We never store your API key in our database.</strong></td>
+                <td>Stored strictly in ephemeral session storage (<code>chrome.storage.session</code> in the extension or volatile tab memory in the web app) and sent over encrypted TLS solely to authenticate requests with your chosen provider. <strong>We never store your API key in our database.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Waitlist / Early Access</strong></td>
+                <td>Email address, name, plan of interest, and preferred language voluntarily submitted via our waitlist form.</td>
+                <td>Notifying you of availability and onboarding invitations. You may request removal at any time.</td>
               </tr>
               <tr>
                 <td><strong>Billing &amp; Payments (Stripe)</strong></td>
@@ -334,10 +349,10 @@
 
         <h2 id="en-3">3. Audio Processing: Zero Disk Storage Policy</h2>
         <p>
-          When you start a translation session in the extension, audio from the tab you explicitly select is captured locally as PCM audio and streamed over encrypted TLS/WSS to our server solely to:
+          When you start a translation session in the web app or extension, audio from the tab, system output, or microphone you explicitly select is captured locally as PCM audio and streamed over encrypted TLS/WSS to our server solely to:
         </p>
         <ul>
-          <li>Apply transient voice activity detection (VAD) and normalization in volatile memory (RAM) on managed-API plans (automatically disabled on BYOK plans).</li>
+          <li>Apply transient voice activity detection (VAD) and normalization in volatile memory (RAM) on managed-API plans and on <strong>Pro · BYOK</strong> and <strong>Premium · BYOK</strong> plans (automatically disabled on <strong>Free with own API</strong> and <strong>Basic · BYOK</strong>).</li>
           <li>Forward the audio segment in real time to the active AI API provider to produce the transcription and translation text.</li>
         </ul>
         <p>
@@ -379,7 +394,7 @@
           If you subscribe to a <strong>BYOK ("API Propia")</strong> plan or optionally enter your own API key on the <strong>Free</strong> plan:
         </p>
         <ul>
-          <li>Your API key is kept solely in ephemeral browser session storage (<code>chrome.storage.session</code>), is wiped when you close the browser, and is transmitted over encrypted TLS/WSS strictly to proxy your requests to your chosen provider.</li>
+          <li>Your API key is kept solely in ephemeral session storage (<code>chrome.storage.session</code> in the extension or volatile tab state in the web app; wiped when you close the browser or tab) and is transmitted over encrypted TLS/WSS strictly to proxy your requests to your chosen provider.</li>
           <li>We do not store your API key in our database or log it in server logs.</li>
           <li>You remain solely responsible for safeguarding your key, paying any usage charges billed by your external API provider, and complying with that provider's terms and privacy policy.</li>
         </ul>
@@ -448,6 +463,7 @@
         <p>
           <strong>Privacy Contact:</strong> <a href="mailto:support.realtimetranslator@gmail.com">support.realtimetranslator@gmail.com</a> · See also our <a href="terms.html">Terms of Service</a>.
         </p>
+        </div>
       </article>
     </div>
   </main>

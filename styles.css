@@ -695,6 +695,12 @@ html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
   justify-content: center;
   min-height: 44px;
 }
+.rt-auth-gsi-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  overflow: hidden;
+  color-scheme: light;
+}
 .rt-auth-err {
   margin-top: 14px;
   padding: 10px 12px;

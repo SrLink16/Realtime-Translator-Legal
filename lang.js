@@ -103,7 +103,7 @@
         '<button type="button" class="rt-auth-close" aria-label="Close">&times;</button>' +
         '<h3>' + title + '</h3>' +
         '<p>' + sub + '</p>' +
-        '<div id="rt-legal-gsi-slot" class="rt-auth-gsi"></div>' +
+        '<div class="rt-auth-gsi"><div id="rt-legal-gsi-slot" class="rt-auth-gsi-pill"></div></div>' +
         '<div id="rt-legal-auth-err" class="rt-auth-err" hidden></div>' +
       '</div>';
 
@@ -131,14 +131,16 @@
           })
             .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
             .then(function (res) {
-              if (!res.ok) throw new Error((res.data && res.data.error) || 'Error');
+              if (!res.ok || (res.data && res.data.ok === false)) {
+                throw new Error((res.data && res.data.error) || (isEs ? 'No pudimos iniciar sesión en este momento.' : 'We could not sign you in right now.'));
+              }
               currentUser = res.data.user || null;
               overlay.remove();
               renderAuthControls();
             })
             .catch(function (err) {
               if (errBox) {
-                errBox.textContent = err.message || 'Error al iniciar sesión.';
+                errBox.textContent = err.message || (isEs ? 'No pudimos iniciar sesión en este momento.' : 'We could not sign you in right now.');
                 errBox.hidden = false;
               }
             });

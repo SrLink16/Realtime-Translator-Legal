@@ -89,11 +89,11 @@
 
     var isEs = currentLang() === 'es';
     var title = mode === 'register'
-      ? (isEs ? 'Crea tu cuenta con Google' : 'Create your account with Google')
-      : (isEs ? 'Inicia sesión con Google' : 'Sign in with Google');
-    var sub = isEs
-      ? 'Acceso exclusivo mediante Google OAuth 2.0.'
-      : 'Exclusive access via Google OAuth 2.0.';
+      ? (isEs ? 'Crear cuenta' : 'Create account')
+      : (isEs ? 'Iniciar sesión' : 'Sign in');
+    var sub = mode === 'register'
+      ? (isEs ? 'Regístrate con tu cuenta de Google para continuar.' : 'Sign up with your Google account to continue.')
+      : (isEs ? 'Accede con tu cuenta de Google para continuar.' : 'Sign in with your Google account to continue.');
 
     var overlay = document.createElement('div');
     overlay.id = 'rt-legal-auth-modal';
@@ -101,7 +101,6 @@
     overlay.innerHTML =
       '<div class="rt-auth-card" role="dialog" aria-modal="true">' +
         '<button type="button" class="rt-auth-close" aria-label="Close">&times;</button>' +
-        '<span class="rt-auth-pill">Google OAuth 2.0</span>' +
         '<h3>' + title + '</h3>' +
         '<p>' + sub + '</p>' +
         '<div id="rt-legal-gsi-slot" class="rt-auth-gsi"></div>' +

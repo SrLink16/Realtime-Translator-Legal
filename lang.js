@@ -1,6 +1,15 @@
 (function () {
   var LANG_KEY = 'rt.legal.lang';
   var THEME_KEY = 'rt.legal.theme';
+  var GOOGLE_CLIENT_ID = '1035145172768-skp4qlj48pi1696dlr93k8odjpci0tq3.apps.googleusercontent.com';
+  var MAIN_ORIGIN = 'https://realtimetranslator.link';
+  var isMainOrigin =
+    window.location.hostname === 'realtimetranslator.link' ||
+    window.location.hostname === 'www.realtimetranslator.link' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+
+  var currentUser = null;
 
   function detectLang() {
     var params = new URLSearchParams(window.location.search);
@@ -12,6 +21,10 @@
     } catch (_) {}
     var nav = (navigator.language || 'es').toLowerCase();
     return nav.startsWith('en') ? 'en' : 'es';
+  }
+
+  function currentLang() {
+    return document.documentElement.getAttribute('data-active-lang') || 'es';
   }
 
   function detectDark() {
@@ -45,10 +58,149 @@
     });
     var titleEl = document.querySelector('meta[name="title-' + lang + '"]');
     if (titleEl) document.title = titleEl.getAttribute('content');
+    renderAuthControls();
+  }
+
+  function loadGoogleGsi(cb) {
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      cb(window.google);
+      return;
+    }
+    var existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    if (existing) {
+      existing.addEventListener('load', function () { cb(window.google); });
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.defer = true;
+    s.onload = function () { cb(window.google); };
+    document.head.appendChild(s);
+  }
+
+  function openGoogleModal(mode) {
+    if (!isMainOrigin) {
+      window.location.href = MAIN_ORIGIN + '/?auth=' + encodeURIComponent(mode) + '&lang=' + currentLang();
+      return;
+    }
+    var existing = document.getElementById('rt-legal-auth-modal');
+    if (existing) existing.remove();
+
+    var isEs = currentLang() === 'es';
+    var title = mode === 'register'
+      ? (isEs ? 'Crea tu cuenta con Google' : 'Create your account with Google')
+      : (isEs ? 'Inicia sesión con Google' : 'Sign in with Google');
+    var sub = isEs
+      ? 'Acceso exclusivo mediante Google OAuth 2.0.'
+      : 'Exclusive access via Google OAuth 2.0.';
+
+    var overlay = document.createElement('div');
+    overlay.id = 'rt-legal-auth-modal';
+    overlay.className = 'rt-auth-overlay';
+    overlay.innerHTML =
+      '<div class="rt-auth-card" role="dialog" aria-modal="true">' +
+        '<button type="button" class="rt-auth-close" aria-label="Close">&times;</button>' +
+        '<span class="rt-auth-pill">Google OAuth 2.0</span>' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + sub + '</p>' +
+        '<div id="rt-legal-gsi-slot" class="rt-auth-gsi"></div>' +
+        '<div id="rt-legal-auth-err" class="rt-auth-err" hidden></div>' +
+      '</div>';
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) overlay.remove();
+    });
+    overlay.querySelector('.rt-auth-close').addEventListener('click', function () {
+      overlay.remove();
+    });
+    document.body.appendChild(overlay);
+
+    loadGoogleGsi(function (google) {
+      var slot = document.getElementById('rt-legal-gsi-slot');
+      var errBox = document.getElementById('rt-legal-auth-err');
+      if (!slot || !google || !google.accounts || !google.accounts.id) return;
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: function (resp) {
+          if (!resp || !resp.credential) return;
+          fetch('/api/auth/google', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: resp.credential }),
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+            .then(function (res) {
+              if (!res.ok) throw new Error((res.data && res.data.error) || 'Error');
+              currentUser = res.data.user || null;
+              overlay.remove();
+              renderAuthControls();
+            })
+            .catch(function (err) {
+              if (errBox) {
+                errBox.textContent = err.message || 'Error al iniciar sesión.';
+                errBox.hidden = false;
+              }
+            });
+        },
+      });
+      google.accounts.id.renderButton(slot, {
+        theme: document.documentElement.classList.contains('dark') ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'pill',
+        width: 280,
+        text: mode === 'register' ? 'signup_with' : 'signin_with',
+        locale: isEs ? 'es' : 'en',
+      });
+    });
+  }
+
+  function renderAuthControls() {
+    var box = document.getElementById('rt-legal-auth-nav');
+    if (!box) return;
+    var isEs = currentLang() === 'es';
+    box.innerHTML = '';
+
+    if (currentUser) {
+      var profileLink = document.createElement('a');
+      profileLink.href = isMainOrigin ? '/profile' : MAIN_ORIGIN + '/profile';
+      profileLink.className = 'rt-nav-btn rt-nav-btn-profile';
+      profileLink.textContent = currentUser.name || (isEs ? 'Mi perfil' : 'My profile');
+      box.appendChild(profileLink);
+
+      if (isMainOrigin) {
+        var outBtn = document.createElement('button');
+        outBtn.type = 'button';
+        outBtn.className = 'rt-nav-btn rt-nav-btn-ghost';
+        outBtn.textContent = isEs ? 'Salir' : 'Sign out';
+        outBtn.addEventListener('click', function () {
+          fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).finally(function () {
+            currentUser = null;
+            renderAuthControls();
+          });
+        });
+        box.appendChild(outBtn);
+      }
+      return;
+    }
+
+    var loginBtn = document.createElement('button');
+    loginBtn.type = 'button';
+    loginBtn.className = 'rt-nav-btn rt-nav-btn-ghost';
+    loginBtn.textContent = isEs ? 'Iniciar sesión' : 'Sign in';
+    loginBtn.addEventListener('click', function () { openGoogleModal('login'); });
+    box.appendChild(loginBtn);
+
+    var regBtn = document.createElement('button');
+    regBtn.type = 'button';
+    regBtn.className = 'rt-nav-btn rt-nav-btn-primary';
+    regBtn.textContent = isEs ? 'Registrarse' : 'Sign up';
+    regBtn.addEventListener('click', function () { openGoogleModal('register'); });
+    box.appendChild(regBtn);
   }
 
   function setupProgressAndToc() {
-    // Reading progress bar (GPU scaleX only)
     var bar = document.createElement('div');
     bar.className = 'read-progress';
     bar.setAttribute('aria-hidden', 'true');
@@ -65,7 +217,6 @@
     window.addEventListener('resize', updateProgress, { passive: true });
     updateProgress();
 
-    // Active TOC section observer
     if (!('IntersectionObserver' in window)) return;
     var headings = document.querySelectorAll('.doc h2[id]');
     if (!headings.length) return;
@@ -93,7 +244,6 @@
     applyTheme(document.documentElement.classList.contains('dark'));
     applyLang(document.documentElement.getAttribute('data-active-lang') || detectLang());
 
-    // Inject theme toggle next to language switch in header
     var nav = document.querySelector('.nav-links');
     if (nav && !document.getElementById('theme-toggle')) {
       var btn = document.createElement('button');
@@ -106,6 +256,23 @@
       });
       nav.appendChild(btn);
       applyTheme(document.documentElement.classList.contains('dark'));
+    }
+
+    if (nav && !document.getElementById('rt-legal-auth-nav')) {
+      var authBox = document.createElement('div');
+      authBox.id = 'rt-legal-auth-nav';
+      authBox.className = 'rt-legal-auth-nav';
+      nav.appendChild(authBox);
+      renderAuthControls();
+      if (isMainOrigin) {
+        fetch('/api/me', { credentials: 'include' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            currentUser = d && d.authenticated ? d.user : null;
+            renderAuthControls();
+          })
+          .catch(function () {});
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {

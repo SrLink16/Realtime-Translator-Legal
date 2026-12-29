@@ -132,7 +132,7 @@
             .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
             .then(function (res) {
               if (!res.ok || (res.data && res.data.ok === false)) {
-                throw new Error((res.data && res.data.error) || (isEs ? 'No pudimos iniciar sesión en este momento.' : 'We could not sign you in right now.'));
+                throw new Error((res.data && res.data.error) || 'Error: enviado al correo de soporte');
               }
               currentUser = res.data.user || null;
               overlay.remove();
@@ -140,7 +140,7 @@
             })
             .catch(function (err) {
               if (errBox) {
-                errBox.textContent = err.message || (isEs ? 'No pudimos iniciar sesión en este momento.' : 'We could not sign you in right now.');
+                errBox.textContent = err.message || 'Error: enviado al correo de soporte';
                 errBox.hidden = false;
               }
             });
